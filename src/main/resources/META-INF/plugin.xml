@@ -1,15 +1,35 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.nievesj.colorfulbrackets</id>
-    <name>colorful-brackets</name>
-    <vendor>nievesj</vendor>
+    <name>Colorful Brackets</name>
+    <vendor url="https://github.com/nievesj/colorful-brackets">nievesj</vendor>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
-
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.nievesj.colorfulbrackets.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.nievesj.colorfulbrackets.startup.MyProjectActivity" />
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.github.nievesj.colorfulbrackets.settings.ColorfulBracketsConfigurable"
+                id="com.github.nievesj.colorfulbrackets.settings"
+                displayName="Colorful Brackets"/>
+        <colorSettingsPage
+                implementation="com.github.nievesj.colorfulbrackets.colors.ColorfulBracketsColorSettingsPage"/>
+        <!-- Bracket coloring pass -->
+        <highlightingPassFactory
+                implementation="com.github.nievesj.colorfulbrackets.highlighting.ColorfulBracketsHighlightingPassFactoryRegistrar"/>
+        <!-- Indent guide coloring pass (works for all languages incl. C++ in Rider/CLion Nova) -->
+        <highlightingPassFactory
+                implementation="com.github.nievesj.colorfulbrackets.highlighting.IndentGuideHighlightingPassFactoryRegistrar"/>
+        <!-- Rainbow variable coloring pass -->
+        <highlightingPassFactory
+                implementation="com.github.nievesj.colorfulbrackets.variables.RainbowVariablePassFactoryRegistrar"/>
+        <!-- Language-specific color scheme overrides -->
+        <postStartupActivity
+                implementation="com.github.nievesj.colorfulbrackets.adapters.LanguageAdapterStartup"/>
     </extensions>
+
+    <applicationListeners>
+        <!-- Per-editor indent guide + scope highlight managers -->
+        <listener class="com.github.nievesj.colorfulbrackets.editor.ColorfulEditorListener"
+                  topic="com.intellij.openapi.editor.event.EditorFactoryListener"/>
+    </applicationListeners>
 </idea-plugin>

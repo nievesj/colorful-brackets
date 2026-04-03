@@ -1,52 +1,47 @@
-# colorful-brackets
+# Colorful Brackets
 
-![Build](https://github.com/nievesj/colorful-brackets/workflows/Build/badge.svg)
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-
-## Template ToDo list
-- [x] Create a new [IntelliJ Platform Plugin Template][template] project.
-- [ ] Get familiar with the [template documentation][template].
-- [ ] Adjust the [pluginGroup](./gradle.properties) and [pluginName](./gradle.properties), as well as the [id](./src/main/resources/META-INF/plugin.xml) and [sources package](./src/main/kotlin).
-- [ ] Adjust the plugin description in `README` (see [Tips][docs:plugin-description])
-- [ ] Review the [Legal Agreements](https://plugins.jetbrains.com/docs/marketplace/legal-agreements.html?from=IJPluginTemplate).
-- [ ] [Publish a plugin manually](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate) for the first time.
-- [ ] Set the `MARKETPLACE_ID` in the above README badges. You can obtain it once the plugin is published to JetBrains Marketplace.
-- [ ] Set the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) related [secrets](https://github.com/JetBrains/intellij-platform-plugin-template#environment-variables).
-- [ ] Set the [Deployment Token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html?from=IJPluginTemplate).
-- [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
-- [ ] Configure the [CODECOV_TOKEN](https://docs.codecov.com/docs/quick-start) secret for automated test coverage reports on PRs
+Colorful Brackets is an IntelliJ Platform plugin that adds depth-based bracket highlighting with a configurable color palette and IDE settings integration.
 
 <!-- Plugin description -->
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+Colorful Brackets highlights nested brackets using a rotating depth palette so deeply nested structures are easier to scan.
 
-This specific section is a source for the [plugin.xml](/src/main/resources/META-INF/plugin.xml) file which will be extracted by the [Gradle](/build.gradle.kts) during the build process.
+Current foundation features:
 
-To keep everything working, do not remove `<!-- ... -->` sections. 
+- generic nested highlighting for `()`, `{}`, `[]`, and safe `<>` cases
+- XML/HTML tag-name depth highlighting
+- YAML key depth highlighting
+- configurable palette size and per-bracket-type toggles
+- language or file-extension opt-out list
+- **Tools | Colorful Brackets** settings page
+- **Editor | Color Scheme | Colorful Brackets** color controls
+
+This first tranche focuses on a safe, generic implementation that works well in XML and plain-text-like files while leaving room for richer language-aware overlays later.
 <!-- Plugin description end -->
 
 ## Installation
 
-- Using the IDE built-in plugin system:
+### From a built ZIP
 
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "colorful-brackets"</kbd> >
-  <kbd>Install</kbd>
+1. Run `./gradlew buildPlugin`.
+2. In the IDE, open **Settings/Preferences | Plugins**.
+3. Click **⚙ | Install Plugin from Disk...**.
+4. Select the ZIP from `build/distributions/`.
 
-- Using JetBrains Marketplace:
+## Development
 
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking the <kbd>Install to ...</kbd> button in case your IDE is running.
+Useful Gradle tasks:
 
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from JetBrains Marketplace and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+- `./gradlew test`
+- `./gradlew buildPlugin`
+- `./gradlew verifyPlugin`
 
-- Manually:
+## Configuration
 
-  Download the [latest release](https://github.com/nievesj/colorful-brackets/releases/latest) and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+After installing the plugin:
 
+- Open **Settings/Preferences | Tools | Colorful Brackets** to enable or disable bracket families, adjust palette size, and list disabled languages.
+- Open **Settings/Preferences | Editor | Color Scheme | Colorful Brackets** to customize depth colors.
 
----
-Plugin based on the [IntelliJ Platform Plugin Template][template].
+## Status
 
-[template]: https://github.com/JetBrains/intellij-platform-plugin-template
-[docs:plugin-description]: https://plugins.jetbrains.com/docs/intellij/plugin-user-experience.html#plugin-description-and-presentation
+This repository now contains the real plugin foundation rather than the stock template scaffold. The highlighting engine intentionally favors predictable, low-risk behavior over aggressive language-specific parsing in this tranche.
