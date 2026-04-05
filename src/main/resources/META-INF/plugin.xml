@@ -16,9 +16,6 @@
         <!-- Bracket coloring pass -->
         <highlightingPassFactory
                 implementation="com.github.nievesj.colorfulbrackets.highlighting.ColorfulBracketsHighlightingPassFactoryRegistrar"/>
-        <!-- Indent guide coloring pass (works for all languages incl. C++ in Rider/CLion Nova) -->
-        <highlightingPassFactory
-                implementation="com.github.nievesj.colorfulbrackets.highlighting.IndentGuideHighlightingPassFactoryRegistrar"/>
         <!-- Rainbow variable coloring pass -->
         <highlightingPassFactory
                 implementation="com.github.nievesj.colorfulbrackets.variables.RainbowVariablePassFactoryRegistrar"/>

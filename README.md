@@ -35,6 +35,12 @@ Useful Gradle tasks:
 - `./gradlew buildPlugin`
 - `./gradlew verifyPlugin`
 
+## Releasing
+
+Push a version tag such as `v0.0.2` to trigger `.github/workflows/release.yml`.
+
+The workflow runs `./gradlew clean test buildPlugin`, uploads the built plugin ZIP and `SHA256SUMS.txt` as workflow artifacts, then creates or updates the GitHub release with automatically generated notes grouped by `.github/release.yml`.
+
 ## Configuration
 
 After installing the plugin:
