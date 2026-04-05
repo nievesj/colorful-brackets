@@ -38,6 +38,15 @@ jobs:
       - name: Run tests and build plugin
         run: ./gradlew --stacktrace clean test buildPlugin
 
+      - name: Rename plugin artifact
+        shell: bash
+        run: |
+          cd build/distributions
+          # Rename the default plugin ZIP to colorful-brackets-TAG.zip format
+          for file in *.zip; do
+            mv "$file" "colorful-brackets-${{ github.ref_name }}.zip"
+          done
+
       - name: Generate checksums
         shell: bash
         run: |
