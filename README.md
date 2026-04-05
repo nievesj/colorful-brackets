@@ -1,3 +1,12 @@
+## Why?
+
+Several bracket-highlighting plugins already exist. However, the leading alternatives come with limitations: one
+restricts premium features behind a paywall, and another has struggled with compatibility—breaking with each new IDE release and offering minimal
+maintenance.
+
+Colorful Brackets is designed as a reliable, actively maintained open-source alternative that aims to stay compatible with
+modern IntelliJ Platform releases while remaining free for all users.
+
 # Colorful Brackets
 
 Colorful Brackets is an IntelliJ Platform plugin that adds depth-based bracket highlighting with a configurable color palette and IDE settings integration.
