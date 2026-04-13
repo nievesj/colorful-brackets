@@ -63,7 +63,7 @@ jobs:
             build/distributions/SHA256SUMS.txt
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: Colorful Brackets ${{ github.ref_name }}
           body: |
